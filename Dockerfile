@@ -24,12 +24,7 @@ FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS runtime
 WORKDIR /app
 COPY --from=build /out ./
 
-# For SQLite to have a persistable directory
-RUN mkdir -p /app/data && chown -R $APP_UID:$APP_UID /app/data
-
 # Environment overrides
-ENV ConnectionStrings__DefaultConnection="Data Source=/app/data/gateway.db"
-ENV ConnectionStrings__HangfireConnection="Data Source=/app/data/hangfire.db"
 ENV ASPNETCORE_ENVIRONMENT=Production
 ENV ASPNETCORE_URLS=http://+:8080
 

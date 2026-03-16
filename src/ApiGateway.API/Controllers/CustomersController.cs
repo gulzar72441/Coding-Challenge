@@ -109,12 +109,14 @@ public sealed class CustomersController : ControllerBase
     }
 }
 
-public sealed record RegisterCustomerRequest(
-    [property: System.ComponentModel.DataAnnotations.Required] string Name,
-    [property: System.ComponentModel.DataAnnotations.Required] string Email,
-    [property: System.ComponentModel.DataAnnotations.Required] Guid TierId
-);
+public class RegisterCustomerRequest
+{
+    [System.ComponentModel.DataAnnotations.Required] public string Name { get; set; } = string.Empty;
+    [System.ComponentModel.DataAnnotations.Required] public string Email { get; set; } = string.Empty;
+    [System.ComponentModel.DataAnnotations.Required] public Guid TierId { get; set; }
+}
 
-public sealed record ChangeTierRequest(
-    [property: System.ComponentModel.DataAnnotations.Required] Guid TierId
-);
+public class ChangeTierRequest
+{
+    [System.ComponentModel.DataAnnotations.Required] public Guid TierId { get; set; }
+}

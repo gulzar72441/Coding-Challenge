@@ -72,7 +72,7 @@ public class GatewayIntegrationTests : IClassFixture<WebApplicationFactory<Progr
         Guid freeTierId = Guid.Parse(tiersResponse![0].GetProperty("id").GetString()!);
 
         // 2. Register Customer
-        var req = new RegisterCustomerRequest("Integration Ltd", "test@integration.com", freeTierId);
+        var req = new RegisterCustomerRequest { Name = "Integration Ltd", Email = "test@integration.com", TierId = freeTierId };
         var regResponse = await _client.PostAsJsonAsync("/api/customers/register", req);
         regResponse.StatusCode.Should().Be(HttpStatusCode.Created);
 
@@ -87,8 +87,9 @@ public class GatewayIntegrationTests : IClassFixture<WebApplicationFactory<Progr
         var proxyResponseString = await proxyResponse.Content.ReadAsStringAsync();
 
         proxyResponse.StatusCode.Should().Be(HttpStatusCode.OK, proxyResponseString);
-        var proxyData = await proxyResponse.Content.ReadFromJsonAsync<dynamic>();
-        proxyData!.GetProperty("customerId").GetString().Should().Be(customerId.ToString());
+        var proxyData = await proxyResponse.Content.ReadFromJsonAsync<System.Text.Json.JsonElement>();
+        var returnedCustomerId = proxyData.GetProperty("customerId").GetString();
+        returnedCustomerId.Should().Be(customerId.ToString());
 
         // Check headers
         proxyResponse.Headers.Contains("X-RateLimit-Limit").Should().BeTrue();

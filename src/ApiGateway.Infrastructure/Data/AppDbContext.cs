@@ -15,7 +15,7 @@ public class AppDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        // ── Tier ──────────────────────────────────────────────────────────────
+        // -- Tier --------------------------------------------------------------
         modelBuilder.Entity<Tier>(e =>
         {
             e.HasKey(t => t.Id);
@@ -23,7 +23,7 @@ public class AppDbContext : DbContext
             e.Property(t => t.MonthlyPriceUsd).HasColumnType("decimal(18,2)");
         });
 
-        // ── Customer ──────────────────────────────────────────────────────────
+        // -- Customer ----------------------------------------------------------
         modelBuilder.Entity<Customer>(e =>
         {
             e.HasKey(c => c.Id);
@@ -34,7 +34,7 @@ public class AppDbContext : DbContext
              .OnDelete(DeleteBehavior.Restrict);
         });
 
-        // ── ApiUser ───────────────────────────────────────────────────────────
+        // -- ApiUser -----------------------------------------------------------
         modelBuilder.Entity<ApiUser>(e =>
         {
             e.HasKey(u => u.Id);
@@ -45,7 +45,7 @@ public class AppDbContext : DbContext
              .OnDelete(DeleteBehavior.Cascade);
         });
 
-        // ── ApiUsageLog ───────────────────────────────────────────────────────
+        // -- ApiUsageLog -------------------------------------------------------
         modelBuilder.Entity<ApiUsageLog>(e =>
         {
             e.HasKey(l => l.Id);
@@ -61,7 +61,7 @@ public class AppDbContext : DbContext
              .OnDelete(DeleteBehavior.Restrict);
         });
 
-        // ── MonthlyUsageSummary ───────────────────────────────────────────────
+        // -- MonthlyUsageSummary -----------------------------------------------
         modelBuilder.Entity<MonthlyUsageSummary>(e =>
         {
             e.HasKey(s => s.Id);
@@ -74,7 +74,7 @@ public class AppDbContext : DbContext
              .OnDelete(DeleteBehavior.Cascade);
         });
 
-        // ── Seed Tiers ────────────────────────────────────────────────────────
+        // -- Seed Tiers --------------------------------------------------------
         var freeTierId = new Guid("00000000-0000-0000-0000-000000000001");
         var proTierId  = new Guid("00000000-0000-0000-0000-000000000002");
 
@@ -99,7 +99,78 @@ public class AppDbContext : DbContext
                 MonthlyPriceUsd   = 50m,
                 IsActive          = true,
                 CreatedAt         = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc),
-                UpdatedAt         = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc)
+            }
+        );
+
+        // -- Seed Mock Data (Customer, ApiUser, Usage Logs, Summaries) --------
+        var customerId = new Guid("4b5c719e-4b68-450a-9d33-4ab6de061f00");
+        var apiUserId  = new Guid("cb7b7496-cfbf-41f2-aba4-6be44d0ab02a");
+
+        modelBuilder.Entity<Customer>().HasData(
+            new Customer
+            {
+                Id        = customerId,
+                Name      = "Acme Corp (Mock)",
+                Email     = "admin@acme.example.com",
+                TierId    = proTierId,
+                IsActive  = true,
+                CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc)
+            }
+        );
+
+        modelBuilder.Entity<ApiUser>().HasData(
+            new ApiUser
+            {
+                Id           = apiUserId,
+                Name         = "Acme Primary Key",
+                Email        = "developer@acme.example.com",
+                // SHA256 of "sk_test_123"
+                ApiKeyHash   = "7ba88f380e2bd2b3a94f74a0f3cdb2b502fdf251f829ad44cd009de9f632ed96",
+                ApiKeyPrefix = "sk_test_",
+                CustomerId   = customerId,
+                IsActive     = true,
+                CreatedAt    = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc)
+            }
+        );
+
+        modelBuilder.Entity<ApiUsageLog>().HasData(
+            new ApiUsageLog
+            {
+                Id             = new Guid("11111111-1111-1111-1111-111111111111"),
+                CustomerId     = customerId,
+                ApiUserId      = apiUserId,
+                Endpoint       = "/api/proxy/weather",
+                HttpMethod     = "GET",
+                StatusCode     = 200,
+                Timestamp      = new DateTime(2024, 2, 1, 12, 0, 0, DateTimeKind.Utc),
+                ResponseTimeMs = 45,
+                IpAddress      = "127.0.0.1"
+            },
+            new ApiUsageLog
+            {
+                Id             = new Guid("22222222-2222-2222-2222-222222222222"),
+                CustomerId     = customerId,
+                ApiUserId      = apiUserId,
+                Endpoint       = "/api/proxy/news",
+                HttpMethod     = "GET",
+                StatusCode     = 200,
+                Timestamp      = new DateTime(2024, 2, 2, 15, 30, 0, DateTimeKind.Utc),
+                ResponseTimeMs = 120,
+                IpAddress      = "127.0.0.2"
+            }
+        );
+
+        modelBuilder.Entity<MonthlyUsageSummary>().HasData(
+            new MonthlyUsageSummary
+            {
+                Id                    = new Guid("33333333-3333-3333-3333-333333333333"),
+                CustomerId            = customerId,
+                Year                  = 2024,
+                Month                 = 2,
+                TotalRequests         = 2,
+                BilledAmountUsd       = 50.00m, // Pro tier price
+                EndpointBreakdownJson = "{\"\\/api\\/proxy\\/weather\": 1, \"\\/api\\/proxy\\/news\": 1}",
+                ComputedAt            = new DateTime(2024, 3, 1, 2, 0, 0, DateTimeKind.Utc)
             }
         );
     }

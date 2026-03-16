@@ -10,20 +10,12 @@ services:
     ports:
       - "8080:8080"
     environment:
-      - ConnectionStrings__Redis=redis:6379,abortConnect=false
+      # Use host.docker.internal for Mac/Windows Docker Desktop to access services running on the host
+      - ConnectionStrings__Redis=host.docker.internal:6379,abortConnect=false
+      - ConnectionStrings__DefaultConnection=Server=host.docker.internal,1433;Database=GatewayDb;User Id=sa;Password=NewStrong@Password123;TrustServerCertificate=True;
       - ASPNETCORE_ENVIRONMENT=Production
     volumes:
-      - gateway-data:/app/data
       - gateway-logs:/app/logs
-    depends_on:
-      - redis
-
-  redis:
-    image: redis:alpine
-    container_name: gateway-redis
-    ports:
-      - "6379:6379"
 
 volumes:
-  gateway-data:
   gateway-logs:

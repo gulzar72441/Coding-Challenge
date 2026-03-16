@@ -34,3 +34,69 @@ CREATE TABLE "Tiers" (
 2026-03-17 02:13:37.113 +05:00 [WRN] Invalid or inactive API key attempt from null
 2026-03-17 02:14:03.612 +05:00 [WRN] Invalid or inactive API key attempt from null
 2026-03-17 02:14:39.180 +05:00 [WRN] Invalid or inactive API key attempt from null
+2026-03-17 02:19:51.921 +05:00 [WRN] Invalid or inactive API key attempt from null
+2026-03-17 02:20:12.384 +05:00 [WRN] Invalid or inactive API key attempt from null
+2026-03-17 02:20:33.427 +05:00 [WRN] Invalid or inactive API key attempt from null
+2026-03-17 02:21:23.528 +05:00 [INF] New API key issued for user "d20bbe39-bbb8-471b-beae-77b611ccebfb"
+2026-03-17 02:21:23.577 +05:00 [INF] New customer "87fc2389-0802-4aa2-9b27-3614e3bac709" registered on tier Free
+2026-03-17 02:21:23.700 +05:00 [ERR] Failed to persist usage log for request "c09897d7-73df-4b4b-9579-1ef61c8e46cb"
+System.ObjectDisposedException: Cannot access a disposed context instance. A common cause of this error is disposing a context instance that was resolved from dependency injection and then later trying to use the same context instance elsewhere in your application. This may occur if you are calling 'Dispose' on the context instance, or wrapping it in a using statement. If you are using dependency injection, you should let the dependency injection container take care of disposing context instances.
+Object name: 'AppDbContext'.
+   at Microsoft.EntityFrameworkCore.DbContext.CheckDisposed()
+   at Microsoft.EntityFrameworkCore.DbContext.get_DbContextDependencies()
+   at Microsoft.EntityFrameworkCore.DbContext.Microsoft.EntityFrameworkCore.Internal.IDbContextDependencies.get_StateManager()
+   at Microsoft.EntityFrameworkCore.Internal.InternalDbSet`1.EntryWithoutDetectChanges(TEntity entity)
+   at Microsoft.EntityFrameworkCore.Internal.InternalDbSet`1.Add(TEntity entity)
+   at ApiGateway.Infrastructure.Services.UsageTrackingService.LogAsync(ApiUsageLog log, CancellationToken ct) in /Users/gulzar.ahmad/Documents/Task/src/ApiGateway.Infrastructure/Services/UsageTrackingService.cs:line 22
+   at ApiGateway.API.Middleware.GatewayMiddleware.<>c__DisplayClass4_0.<<InvokeAsync>b__0>d.MoveNext() in /Users/gulzar.ahmad/Documents/Task/src/ApiGateway.API/Middleware/GatewayMiddleware.cs:line 121
+2026-03-17 02:21:23.877 +05:00 [WRN] Invalid or inactive API key attempt from null
+2026-03-17 02:21:57.806 +05:00 [INF] New API key issued for user "e8e1833b-4095-4b2f-8fbb-ad2a3b1c7876"
+2026-03-17 02:21:57.844 +05:00 [INF] New customer "2be1e27e-fb80-4157-a3fa-5a9c32c0b89a" registered on tier Free
+2026-03-17 02:21:57.944 +05:00 [ERR] Failed to persist usage log for request "ceee2dd3-abcd-4280-adce-bc8cd911b2cf"
+System.ObjectDisposedException: Cannot access a disposed context instance. A common cause of this error is disposing a context instance that was resolved from dependency injection and then later trying to use the same context instance elsewhere in your application. This may occur if you are calling 'Dispose' on the context instance, or wrapping it in a using statement. If you are using dependency injection, you should let the dependency injection container take care of disposing context instances.
+Object name: 'AppDbContext'.
+   at Microsoft.EntityFrameworkCore.DbContext.CheckDisposed()
+   at Microsoft.EntityFrameworkCore.DbContext.get_DbContextDependencies()
+   at Microsoft.EntityFrameworkCore.DbContext.Microsoft.EntityFrameworkCore.Internal.IDbContextDependencies.get_StateManager()
+   at Microsoft.EntityFrameworkCore.Internal.InternalDbSet`1.EntryWithoutDetectChanges(TEntity entity)
+   at Microsoft.EntityFrameworkCore.Internal.InternalDbSet`1.Add(TEntity entity)
+   at ApiGateway.Infrastructure.Services.UsageTrackingService.LogAsync(ApiUsageLog log, CancellationToken ct) in /Users/gulzar.ahmad/Documents/Task/src/ApiGateway.Infrastructure/Services/UsageTrackingService.cs:line 22
+   at ApiGateway.API.Middleware.GatewayMiddleware.<>c__DisplayClass4_0.<<InvokeAsync>b__0>d.MoveNext() in /Users/gulzar.ahmad/Documents/Task/src/ApiGateway.API/Middleware/GatewayMiddleware.cs:line 121
+2026-03-17 02:21:57.968 +05:00 [ERR] Failed to persist usage log for request "207be0d2-1d75-4626-9bcb-1983d919e5f6"
+System.ObjectDisposedException: Cannot access a disposed context instance. A common cause of this error is disposing a context instance that was resolved from dependency injection and then later trying to use the same context instance elsewhere in your application. This may occur if you are calling 'Dispose' on the context instance, or wrapping it in a using statement. If you are using dependency injection, you should let the dependency injection container take care of disposing context instances.
+Object name: 'AppDbContext'.
+   at Microsoft.EntityFrameworkCore.DbContext.CheckDisposed()
+   at Microsoft.EntityFrameworkCore.DbContext.get_DbContextDependencies()
+   at Microsoft.EntityFrameworkCore.DbContext.Microsoft.EntityFrameworkCore.Internal.IDbContextDependencies.get_StateManager()
+   at Microsoft.EntityFrameworkCore.Internal.InternalDbSet`1.EntryWithoutDetectChanges(TEntity entity)
+   at Microsoft.EntityFrameworkCore.Internal.InternalDbSet`1.Add(TEntity entity)
+   at ApiGateway.Infrastructure.Services.UsageTrackingService.LogAsync(ApiUsageLog log, CancellationToken ct) in /Users/gulzar.ahmad/Documents/Task/src/ApiGateway.Infrastructure/Services/UsageTrackingService.cs:line 22
+   at ApiGateway.API.Middleware.GatewayMiddleware.<>c__DisplayClass4_0.<<InvokeAsync>b__0>d.MoveNext() in /Users/gulzar.ahmad/Documents/Task/src/ApiGateway.API/Middleware/GatewayMiddleware.cs:line 121
+2026-03-17 02:21:57.969 +05:00 [WRN] [InMemory] RPS limit exceeded. Customer=2be1e27e-fb80-4157-a3fa-5a9c32c0b89a Count=2
+2026-03-17 02:21:58.118 +05:00 [WRN] Invalid or inactive API key attempt from null
+2026-03-17 02:22:48.560 +05:00 [INF] New API key issued for user "1efc2d09-c077-48e3-ae0c-73995387a1c1"
+2026-03-17 02:22:48.598 +05:00 [INF] New customer "745d34bc-86d4-47b7-aaf7-161d0eb3101d" registered on tier Free
+2026-03-17 02:22:48.697 +05:00 [ERR] Failed to persist usage log for request "cd1c6664-33e5-46c4-8608-8a10fe548f55"
+System.ObjectDisposedException: Cannot access a disposed object.
+Object name: 'IServiceProvider'.
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.ThrowHelper.ThrowObjectDisposedException()
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.ServiceProviderEngineScope.GetService(Type serviceType)
+   at Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService(IServiceProvider provider, Type serviceType)
+   at Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService[T](IServiceProvider provider)
+   at Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.CreateScope(IServiceProvider provider)
+   at ApiGateway.API.Middleware.GatewayMiddleware.<>c__DisplayClass4_0.<<InvokeAsync>b__0>d.MoveNext() in /Users/gulzar.ahmad/Documents/Task/src/ApiGateway.API/Middleware/GatewayMiddleware.cs:line 124
+2026-03-17 02:22:48.722 +05:00 [ERR] Failed to persist usage log for request "96f92efe-d3cb-41d3-8a59-44946c5906c7"
+System.ObjectDisposedException: Cannot access a disposed object.
+Object name: 'IServiceProvider'.
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.ThrowHelper.ThrowObjectDisposedException()
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.ServiceProviderEngineScope.GetService(Type serviceType)
+   at Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService(IServiceProvider provider, Type serviceType)
+   at Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService[T](IServiceProvider provider)
+   at Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.CreateScope(IServiceProvider provider)
+   at ApiGateway.API.Middleware.GatewayMiddleware.<>c__DisplayClass4_0.<<InvokeAsync>b__0>d.MoveNext() in /Users/gulzar.ahmad/Documents/Task/src/ApiGateway.API/Middleware/GatewayMiddleware.cs:line 124
+2026-03-17 02:22:48.723 +05:00 [WRN] [InMemory] RPS limit exceeded. Customer=745d34bc-86d4-47b7-aaf7-161d0eb3101d Count=2
+2026-03-17 02:22:48.875 +05:00 [WRN] Invalid or inactive API key attempt from null
+2026-03-17 02:25:35.525 +05:00 [INF] New API key issued for user "1d11f03d-856d-4534-b63a-9bc544589fb6"
+2026-03-17 02:25:35.579 +05:00 [INF] New customer "f8a548b8-75c1-4c2b-a63a-39ba84be79b7" registered on tier Free
+2026-03-17 02:25:35.744 +05:00 [WRN] [InMemory] RPS limit exceeded. Customer=f8a548b8-75c1-4c2b-a63a-39ba84be79b7 Count=2
+2026-03-17 02:25:35.944 +05:00 [WRN] Invalid or inactive API key attempt from null

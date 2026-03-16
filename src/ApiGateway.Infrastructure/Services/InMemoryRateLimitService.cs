@@ -28,7 +28,7 @@ public sealed class InMemoryRateLimitService : IRateLimitService
         var now  = DateTime.UtcNow;
         var customerId = user.CustomerId.ToString();
 
-        // ── Monthly quota check ───────────────────────────────────────────────
+        // -- Monthly quota check -----------------------------------------------
         var monthlyKey = $"{customerId}:{now.Year}:{now.Month}";
         var monthlyCount = _monthlyCounters.GetOrAdd(monthlyKey, 0L);
 
@@ -42,7 +42,7 @@ public sealed class InMemoryRateLimitService : IRateLimitService
                 0, monthlyCount, tier.MonthlyQuota, tier.RequestsPerSecond));
         }
 
-        // ── Per-second sliding window ─────────────────────────────────────────
+        // -- Per-second sliding window -----------------------------------------
         var queue = _rpsWindows.GetOrAdd(customerId, _ => new System.Collections.Concurrent.ConcurrentQueue<DateTime>());
 
         // Purge entries older than 1 second
@@ -61,7 +61,7 @@ public sealed class InMemoryRateLimitService : IRateLimitService
                 1, windowCount, monthlyCount, tier.MonthlyQuota, tier.RequestsPerSecond));
         }
 
-        // ── Allowed — record the request ──────────────────────────────────────
+        // -- Allowed - record the request --------------------------------------
         queue.Enqueue(now);
         var newMonthly = _monthlyCounters.AddOrUpdate(monthlyKey, 1L, (_, v) => v + 1);
 

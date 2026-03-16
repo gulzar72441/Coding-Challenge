@@ -2,17 +2,16 @@ using ApiGateway.API.Middleware;
 using ApiGateway.Core.Interfaces;
 using ApiGateway.Infrastructure.Data;
 using ApiGateway.Infrastructure.Services;
-using Hangfire;
-using Hangfire.SQLite;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Serilog;
 using StackExchange.Redis;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// ────────────────────────────────────────────────────────────────────────────
+// ----------------------------------------------------------------------------
 // Serilog
-// ────────────────────────────────────────────────────────────────────────────
+// ----------------------------------------------------------------------------
 Log.Logger = new LoggerConfiguration()
     .ReadFrom.Configuration(builder.Configuration)
     .Enrich.FromLogContext()
@@ -22,16 +21,16 @@ Log.Logger = new LoggerConfiguration()
 
 builder.Host.UseSerilog();
 
-// ────────────────────────────────────────────────────────────────────────────
-// EF Core — SQLite (swap connection string in appsettings for PostgreSQL/SQL Server)
-// ────────────────────────────────────────────────────────────────────────────
+// ----------------------------------------------------------------------------
+// EF Core — SQL Server
+// ----------------------------------------------------------------------------
 builder.Services.AddDbContext<AppDbContext>(opt =>
-    opt.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")
-                  ?? "Data Source=gateway.db"));
+    opt.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"),
+        sqlOptions => sqlOptions.EnableRetryOnFailure()));
 
-// ────────────────────────────────────────────────────────────────────────────
-// Redis — optional; falls back to InMemory when not configured
-// ────────────────────────────────────────────────────────────────────────────
+// ----------------------------------------------------------------------------
+// Redis - optional; falls back to InMemory when not configured
+// ----------------------------------------------------------------------------
 var redisConn = builder.Configuration.GetConnectionString("Redis");
 var useRedis  = !string.IsNullOrWhiteSpace(redisConn);
 
@@ -47,33 +46,24 @@ else
     builder.Services.AddSingleton<IRateLimitService>(sp => sp.GetRequiredService<InMemoryRateLimitService>());
 }
 
-// ────────────────────────────────────────────────────────────────────────────
+// ----------------------------------------------------------------------------
 // Domain services
-// ────────────────────────────────────────────────────────────────────────────
+// ----------------------------------------------------------------------------
 builder.Services.AddScoped<IApiKeyService,       ApiKeyService>();
 builder.Services.AddScoped<IUsageTrackingService, UsageTrackingService>();
 builder.Services.AddScoped<IBillingJobService,    BillingJobService>();
 
-// ────────────────────────────────────────────────────────────────────────────
-// Hangfire — background job scheduler (SQLite store for simplicity)
-// ────────────────────────────────────────────────────────────────────────────
+// ----------------------------------------------------------------------------
+// Background Worker - background job scheduler
+// ----------------------------------------------------------------------------
 if (builder.Environment.EnvironmentName != "Testing")
 {
-    builder.Services.AddHangfire(config =>
-        config.UseSQLiteStorage(
-            builder.Configuration.GetConnectionString("HangfireConnection")
-            ?? "Data Source=hangfire.db"));
-
-    builder.Services.AddHangfireServer(opt =>
-    {
-        opt.WorkerCount = 2;
-        opt.Queues      = new[] { "billing", "default" };
-    });
+    builder.Services.AddHostedService<ApiGateway.API.Workers.BillingWorker>();
 }
 
-// ────────────────────────────────────────────────────────────────────────────
+// ----------------------------------------------------------------------------
 // ASP.NET Core services
-// ────────────────────────────────────────────────────────────────────────────
+// ----------------------------------------------------------------------------
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
@@ -103,9 +93,9 @@ builder.Services.AddHealthChecks()
 
 var app = builder.Build();
 
-// ────────────────────────────────────────────────────────────────────────────
+// ----------------------------------------------------------------------------
 // Database migration + seeding on startup
-// ────────────────────────────────────────────────────────────────────────────
+// ----------------------------------------------------------------------------
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
@@ -115,9 +105,9 @@ using (var scope = app.Services.CreateScope())
     }
 }
 
-// ────────────────────────────────────────────────────────────────────────────
+// ----------------------------------------------------------------------------
 // HTTP pipeline
-// ────────────────────────────────────────────────────────────────────────────
+// ----------------------------------------------------------------------------
 app.UseSwagger();
 app.UseSwaggerUI(c =>
 {
@@ -127,22 +117,12 @@ app.UseSwaggerUI(c =>
 
 app.MapHealthChecks("/health");
 
-// ── Gateway middleware (auth + rate-limiting) ──────────────────────────────
+// -- Gateway middleware (auth + rate-limiting) ------------------------------
 app.UseMiddleware<GatewayMiddleware>();
 
 app.MapControllers();
 
-// ── Hangfire dashboard + recurring billing job ─────────────────────────────
-if (app.Environment.EnvironmentName != "Testing")
-{
-    app.UseHangfireDashboard("/hangfire");
-
-    // Schedule the billing job to run on the 1st of every month at 02:00 UTC
-    RecurringJob.AddOrUpdate<IBillingJobService>(
-        "monthly-billing",
-        job => job.RunAsync(DateTime.UtcNow.Year, DateTime.UtcNow.Month, CancellationToken.None),
-        Cron.Monthly(1, 2));
-}
+// ----------------------------------------------------------------------------
 
 app.Run();
 

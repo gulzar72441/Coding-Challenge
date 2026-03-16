@@ -50,7 +50,7 @@ public sealed class GatewayMiddleware
             return;
         }
 
-        // ── 1. Extract API key ─────────────────────────────────────────────────
+        // -- 1. Extract API key -------------------------------------------------
         if (!context.Request.Headers.TryGetValue("X-Api-Key", out var apiKeyValues)
             || string.IsNullOrWhiteSpace(apiKeyValues))
         {
@@ -61,7 +61,7 @@ public sealed class GatewayMiddleware
 
         var rawKey = apiKeyValues.ToString();
 
-        // ── 2. Validate key ────────────────────────────────────────────────────
+        // -- 2. Validate key ----------------------------------------------------
         var user = await apiKeyService.ValidateAsync(rawKey);
         if (user is null)
         {
@@ -71,7 +71,7 @@ public sealed class GatewayMiddleware
             return;
         }
 
-        // ── 3. Rate / quota check ──────────────────────────────────────────────
+        // -- 3. Rate / quota check ----------------------------------------------
         var sw = Stopwatch.StartNew();
         var limitResult = await rateLimitService.CheckAndIncrementAsync(user);
 
@@ -88,7 +88,7 @@ public sealed class GatewayMiddleware
             return;
         }
 
-        // ── 4. Expose user to downstream controllers ───────────────────────────
+        // -- 4. Expose user to downstream controllers ---------------------------
         context.Items["ApiUser"] = user;
 
         // Add informational headers
@@ -97,12 +97,12 @@ public sealed class GatewayMiddleware
         context.Response.Headers["X-Quota-Limit"]         = limitResult.MonthlyQuotaLimit.ToString();
         context.Response.Headers["X-Quota-Remaining"]     = Math.Max(0, limitResult.MonthlyQuotaLimit - limitResult.MonthlyUsageCount).ToString();
 
-        // ── 5. Call next middleware/controller ─────────────────────────────────
+        // -- 5. Call next middleware/controller ---------------------------------
         await _next(context);
 
         sw.Stop();
 
-        // ── 6. Log successful usage asynchronously ─────────────────────────────
+        // -- 6. Log successful usage asynchronously -----------------------------
         var log = new ApiUsageLog
         {
             CustomerId     = user.CustomerId,
@@ -115,11 +115,21 @@ public sealed class GatewayMiddleware
             IpAddress      = context.Connection.RemoteIpAddress?.ToString()
         };
 
-        // Fire-and-forget with exception catch to avoid poisoning the response
+        // Resolve singleton scope factory before request finishes
+        var scopeFactory = context.RequestServices.GetRequiredService<IServiceScopeFactory>();
+
         _ = Task.Run(async () =>
         {
-            try { await usageTracker.LogAsync(log); }
-            catch (Exception ex) { _logger.LogError(ex, "Failed to persist usage log for request {Id}", log.Id); }
+            try 
+            {
+                using var scope = scopeFactory.CreateScope();
+                var scopedTracker = scope.ServiceProvider.GetRequiredService<IUsageTrackingService>();
+                await scopedTracker.LogAsync(log); 
+            }
+            catch (Exception ex) 
+            { 
+                _logger.LogError(ex, "Failed to persist usage log for request {Id}", log.Id); 
+            }
         });
     }
 

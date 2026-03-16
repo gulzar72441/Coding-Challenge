@@ -57,7 +57,7 @@ return current";
 
         try
         {
-            // ── 1. Check monthly quota ────────────────────────────────────────
+            // -- 1. Check monthly quota ----------------------------------------
             var monthlyCount = (long)await db.StringGetAsync(monthlyKey);
 
             if (monthlyCount >= tier.MonthlyQuota)
@@ -76,7 +76,7 @@ return current";
                 );
             }
 
-            // ── 2. Check per-second rate limit via Lua ────────────────────────
+            // -- 2. Check per-second rate limit via Lua ------------------------
             var rpsCount = (long)await db.ScriptEvaluateAsync(LuaRpsScript, new RedisKey[] { rpsKey });
 
             if (rpsCount > tier.RequestsPerSecond)
@@ -95,7 +95,7 @@ return current";
                 );
             }
 
-            // ── 3. Both checks passed — increment monthly counter ─────────────
+            // -- 3. Both checks passed - increment monthly counter -------------
             var newMonthly = await db.StringIncrementAsync(monthlyKey);
             if (newMonthly == 1)
             {
