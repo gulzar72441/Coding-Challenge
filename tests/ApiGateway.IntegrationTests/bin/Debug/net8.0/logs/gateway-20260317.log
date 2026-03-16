@@ -1,0 +1,36 @@
+2026-03-17 02:08:24.367 +05:00 [ERR] Failed executing DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Tiers" (
+    "Id" TEXT NOT NULL CONSTRAINT "PK_Tiers" PRIMARY KEY,
+    "Name" TEXT NOT NULL,
+    "MonthlyQuota" INTEGER NOT NULL,
+    "RequestsPerSecond" INTEGER NOT NULL,
+    "MonthlyPriceUsd" decimal(18,2) NOT NULL,
+    "IsActive" INTEGER NOT NULL,
+    "CreatedAt" TEXT NOT NULL,
+    "UpdatedAt" TEXT NOT NULL
+);
+2026-03-17 02:08:24.655 +05:00 [ERR] Failed executing DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Tiers" (
+    "Id" TEXT NOT NULL CONSTRAINT "PK_Tiers" PRIMARY KEY,
+    "Name" TEXT NOT NULL,
+    "MonthlyQuota" INTEGER NOT NULL,
+    "RequestsPerSecond" INTEGER NOT NULL,
+    "MonthlyPriceUsd" decimal(18,2) NOT NULL,
+    "IsActive" INTEGER NOT NULL,
+    "CreatedAt" TEXT NOT NULL,
+    "UpdatedAt" TEXT NOT NULL
+);
+2026-03-17 02:08:24.833 +05:00 [ERR] Failed executing DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Tiers" (
+    "Id" TEXT NOT NULL CONSTRAINT "PK_Tiers" PRIMARY KEY,
+    "Name" TEXT NOT NULL,
+    "MonthlyQuota" INTEGER NOT NULL,
+    "RequestsPerSecond" INTEGER NOT NULL,
+    "MonthlyPriceUsd" decimal(18,2) NOT NULL,
+    "IsActive" INTEGER NOT NULL,
+    "CreatedAt" TEXT NOT NULL,
+    "UpdatedAt" TEXT NOT NULL
+);
+2026-03-17 02:13:37.113 +05:00 [WRN] Invalid or inactive API key attempt from null
+2026-03-17 02:14:03.612 +05:00 [WRN] Invalid or inactive API key attempt from null
+2026-03-17 02:14:39.180 +05:00 [WRN] Invalid or inactive API key attempt from null

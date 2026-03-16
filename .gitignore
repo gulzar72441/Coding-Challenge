@@ -1,0 +1,1 @@
+bin/\nobj/\n*.db\n*.log\n*.db-shm\n*.db-wal\n.vs/\n

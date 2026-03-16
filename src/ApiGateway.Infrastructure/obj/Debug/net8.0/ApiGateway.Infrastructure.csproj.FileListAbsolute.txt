@@ -1,0 +1,17 @@
+/Users/gulzar.ahmad/Documents/Task/src/ApiGateway.Infrastructure/bin/Debug/net8.0/ApiGateway.Infrastructure.deps.json
+/Users/gulzar.ahmad/Documents/Task/src/ApiGateway.Infrastructure/bin/Debug/net8.0/ApiGateway.Infrastructure.runtimeconfig.json
+/Users/gulzar.ahmad/Documents/Task/src/ApiGateway.Infrastructure/bin/Debug/net8.0/ApiGateway.Infrastructure.dll
+/Users/gulzar.ahmad/Documents/Task/src/ApiGateway.Infrastructure/bin/Debug/net8.0/ApiGateway.Infrastructure.pdb
+/Users/gulzar.ahmad/Documents/Task/src/ApiGateway.Infrastructure/bin/Debug/net8.0/ApiGateway.Core.dll
+/Users/gulzar.ahmad/Documents/Task/src/ApiGateway.Infrastructure/bin/Debug/net8.0/ApiGateway.Core.pdb
+/Users/gulzar.ahmad/Documents/Task/src/ApiGateway.Infrastructure/obj/Debug/net8.0/ApiGateway.Infrastructure.csproj.AssemblyReference.cache
+/Users/gulzar.ahmad/Documents/Task/src/ApiGateway.Infrastructure/obj/Debug/net8.0/ApiGateway.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+/Users/gulzar.ahmad/Documents/Task/src/ApiGateway.Infrastructure/obj/Debug/net8.0/ApiGateway.Infrastructure.AssemblyInfoInputs.cache
+/Users/gulzar.ahmad/Documents/Task/src/ApiGateway.Infrastructure/obj/Debug/net8.0/ApiGateway.Infrastructure.AssemblyInfo.cs
+/Users/gulzar.ahmad/Documents/Task/src/ApiGateway.Infrastructure/obj/Debug/net8.0/ApiGateway.Infrastructure.csproj.CoreCompileInputs.cache
+/Users/gulzar.ahmad/Documents/Task/src/ApiGateway.Infrastructure/obj/Debug/net8.0/ApiGateway.Infrastructure.csproj.CopyComplete
+/Users/gulzar.ahmad/Documents/Task/src/ApiGateway.Infrastructure/obj/Debug/net8.0/ApiGateway.Infrastructure.dll
+/Users/gulzar.ahmad/Documents/Task/src/ApiGateway.Infrastructure/obj/Debug/net8.0/refint/ApiGateway.Infrastructure.dll
+/Users/gulzar.ahmad/Documents/Task/src/ApiGateway.Infrastructure/obj/Debug/net8.0/ApiGateway.Infrastructure.pdb
+/Users/gulzar.ahmad/Documents/Task/src/ApiGateway.Infrastructure/obj/Debug/net8.0/ApiGateway.Infrastructure.genruntimeconfig.cache
+/Users/gulzar.ahmad/Documents/Task/src/ApiGateway.Infrastructure/obj/Debug/net8.0/ref/ApiGateway.Infrastructure.dll

@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: api-gateway
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      - ConnectionStrings__Redis=redis:6379,abortConnect=false
+      - ASPNETCORE_ENVIRONMENT=Production
+    volumes:
+      - gateway-data:/app/data
+      - gateway-logs:/app/logs
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:alpine
+    container_name: gateway-redis
+    ports:
+      - "6379:6379"
+
+volumes:
+  gateway-data:
+  gateway-logs:

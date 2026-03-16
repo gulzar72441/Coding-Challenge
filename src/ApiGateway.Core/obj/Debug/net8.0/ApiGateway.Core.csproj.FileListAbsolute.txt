@@ -1,0 +1,12 @@
+/Users/gulzar.ahmad/Documents/Task/src/ApiGateway.Core/bin/Debug/net8.0/ApiGateway.Core.deps.json
+/Users/gulzar.ahmad/Documents/Task/src/ApiGateway.Core/bin/Debug/net8.0/ApiGateway.Core.dll
+/Users/gulzar.ahmad/Documents/Task/src/ApiGateway.Core/bin/Debug/net8.0/ApiGateway.Core.pdb
+/Users/gulzar.ahmad/Documents/Task/src/ApiGateway.Core/obj/Debug/net8.0/ApiGateway.Core.csproj.AssemblyReference.cache
+/Users/gulzar.ahmad/Documents/Task/src/ApiGateway.Core/obj/Debug/net8.0/ApiGateway.Core.GeneratedMSBuildEditorConfig.editorconfig
+/Users/gulzar.ahmad/Documents/Task/src/ApiGateway.Core/obj/Debug/net8.0/ApiGateway.Core.AssemblyInfoInputs.cache
+/Users/gulzar.ahmad/Documents/Task/src/ApiGateway.Core/obj/Debug/net8.0/ApiGateway.Core.AssemblyInfo.cs
+/Users/gulzar.ahmad/Documents/Task/src/ApiGateway.Core/obj/Debug/net8.0/ApiGateway.Core.csproj.CoreCompileInputs.cache
+/Users/gulzar.ahmad/Documents/Task/src/ApiGateway.Core/obj/Debug/net8.0/ApiGateway.Core.dll
+/Users/gulzar.ahmad/Documents/Task/src/ApiGateway.Core/obj/Debug/net8.0/refint/ApiGateway.Core.dll
+/Users/gulzar.ahmad/Documents/Task/src/ApiGateway.Core/obj/Debug/net8.0/ApiGateway.Core.pdb
+/Users/gulzar.ahmad/Documents/Task/src/ApiGateway.Core/obj/Debug/net8.0/ref/ApiGateway.Core.dll

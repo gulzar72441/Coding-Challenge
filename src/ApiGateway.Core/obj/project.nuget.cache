@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "dgSpecHash": "6KU0S3ketPazm+5wPLqJt186mrROxpU46JWome8ZNRt9dpxIKlWuxB1UiiCZgRgHSYS38xWy0MZ9dWu3mTndzg==",
+  "success": true,
+  "projectFilePath": "/Users/gulzar.ahmad/Documents/Task/src/ApiGateway.Core/ApiGateway.Core.csproj",
+  "expectedPackageFiles": [
+    "/Users/gulzar.ahmad/.nuget/packages/microsoft.extensions.dependencyinjection.abstractions/10.0.5/microsoft.extensions.dependencyinjection.abstractions.10.0.5.nupkg.sha512",
+    "/Users/gulzar.ahmad/.nuget/packages/microsoft.extensions.logging.abstractions/10.0.5/microsoft.extensions.logging.abstractions.10.0.5.nupkg.sha512",
+    "/Users/gulzar.ahmad/.nuget/packages/microsoft.extensions.options/10.0.5/microsoft.extensions.options.10.0.5.nupkg.sha512",
+    "/Users/gulzar.ahmad/.nuget/packages/microsoft.extensions.primitives/10.0.5/microsoft.extensions.primitives.10.0.5.nupkg.sha512",
+    "/Users/gulzar.ahmad/.nuget/packages/system.componentmodel.annotations/5.0.0/system.componentmodel.annotations.5.0.0.nupkg.sha512",
+    "/Users/gulzar.ahmad/.nuget/packages/system.diagnostics.diagnosticsource/10.0.5/system.diagnostics.diagnosticsource.10.0.5.nupkg.sha512"
+  ],
+  "logs": []
+}
